@@ -598,7 +598,7 @@ function title(){if(!my.id||!my.deck)return login();if(!$('#name'))again();reset
  if(LIFE){c.append(mid1(['コンセプトをつくる',()=>me(title)]),mid1(['Constellaを見る',()=>gate(null,title),'btn ghost']))}
  const lg=el('div','logo');lg.setAttribute('role','img');lg.setAttribute('aria-label','PLAYFUL');c.append(w,lg);show(sound(),c)}
 /* フィードバックを送る：どの画面からでも紙飛行機で。書きかけとスクショは、閉じても残る（ページを閉じると消える） */
-const FEEDURL=/*FEEDURL*/'',FEEDMAX=5,PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3.4 3 10.7l6.7 2.8zM21 3.4l-6.6 17-4.7-6.9zM9.7 13.5l.3 5.7 2.5-2.7"/></svg>';let fbx={text:'',shots:[],id:'',on:false};
+const FEEDURL="https://script.google.com/macros/s/AKfycbzbSniF-Wj3pfjsCKhIch2jz-EW20x4sGdY-AKY0kBo0er3zdlrJ-p3774i_zWoUOc4/exec",FEEDMAX=5,PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3.4 3 10.7l6.7 2.8zM21 3.4l-6.6 17-4.7-6.9zM9.7 13.5l.3 5.7 2.5-2.7"/></svg>';let fbx={text:'',shots:[],id:'',on:false};
 function plane(){if(!FEEDURL)return;let b=$('#plane');if(!b){b=btn('',feed,'');b.id='plane';b.innerHTML=PLANE;b.setAttribute('aria-label','フィードバックを送る');document.body.append(b)}b.hidden=!my.id||!!$('#key')||!!document.body.dataset.n}
 /* スクショは端末の中で小さくしてから送る（撮った場所などの情報も、ここで消える） */
 async function shrink(f){const u=URL.createObjectURL(f);try{const m=new Image();m.src=u;await m.decode();const k=Math.min(1,1600/m.naturalWidth,2600/m.naturalHeight),c=el('canvas'),g=c.getContext('2d');c.width=Math.max(1,Math.round(m.naturalWidth*k));c.height=Math.max(1,Math.round(m.naturalHeight*k));g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(m,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(u)}}
